@@ -19,7 +19,8 @@ const SlideLayout = ({ children, className = "" }: SlideLayoutProps) => {
       if (!parent) return;
       const scaleX = parent.clientWidth / SLIDE_W;
       const scaleY = parent.clientHeight / SLIDE_H;
-      setScale(Math.min(scaleX, scaleY));
+      const next = Math.min(scaleX, scaleY);
+      setScale(next > 0 ? next : 1);
     };
 
     update();

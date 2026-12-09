@@ -32,14 +32,8 @@ const INJECTED_STYLES = `
   }
 
   .text-silver-matte {
-      background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0.4) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: #fff;
       transform: translateZ(0);
-      filter: 
-          drop-shadow(0px 10px 20px rgba(255,255,255,0.1)) 
-          drop-shadow(0px 2px 4px rgba(255,255,255,0.06));
   }
 
   .text-card-silver-matte {
@@ -233,8 +227,8 @@ export function CinematicHero({
     const isMobile = window.innerWidth < 768;
 
     const ctx = gsap.context(() => {
-      gsap.set(".text-track", { autoAlpha: 0, y: 60, scale: 0.85, filter: "blur(20px)", rotationX: -20 });
-      gsap.set(".text-days", { autoAlpha: 1, clipPath: "inset(0 100% 0 0)" });
+      gsap.set(".text-track", { autoAlpha: 1, y: 0, scale: 1, filter: "none", rotationX: 0 });
+      gsap.set(".text-days", { autoAlpha: 1, clipPath: "inset(0 0% 0 0)" });
       gsap.set(".main-card", { y: window.innerHeight + 200, autoAlpha: 1 });
       gsap.set([".card-left-text", ".card-right-text", ".mockup-scroll-wrapper", ".floating-badge", ".phone-widget"], { autoAlpha: 0 });
       gsap.set(".cta-wrapper", { autoAlpha: 0, scale: 0.8, filter: "blur(30px)" });
@@ -338,6 +332,13 @@ export function CinematicHero({
           <p className="text-track mt-8 text-lg md:text-xl text-white/50 max-w-md text-center">
             Caribbean Airlines
           </p>
+          <button
+            type="button"
+            onClick={handleCtaClick}
+            className="text-track btn-modern-light mt-10 rounded-2xl px-8 py-4 text-base font-semibold cursor-pointer"
+          >
+            Open the business case
+          </button>
         </div>
 
         {/* Main card */}
