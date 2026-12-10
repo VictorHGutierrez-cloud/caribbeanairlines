@@ -1,0 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap");
+
+.deck-v2-root {
+  font-family: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.deck-v2-root .v2-serif {
+  font-family: "Newsreader", "Times New Roman", serif;
+  font-optical-sizing: auto;
+}
+
+.deck-v2-root .v2-tabular {
+  font-variant-numeric: tabular-nums;
+}

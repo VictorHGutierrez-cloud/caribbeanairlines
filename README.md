@@ -16,7 +16,7 @@ Hours on the cost slide are the discovery estimates (270 in the scenario used on
 
 Live URL: `https://victorhgutierrez-cloud.github.io/caribbeanairlines/`
 
-The deck is at `/proposta`.
+The deck is at `/proposta`. An alternate editorial deck is at `/v2` (link on the landing CTA).
 
 If you change copy, run `npm run build` again and push `docs/` with the source. Pages serves `docs/`, not the Vite project.
 

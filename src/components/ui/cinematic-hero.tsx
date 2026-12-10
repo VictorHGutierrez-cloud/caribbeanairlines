@@ -160,6 +160,8 @@ export interface CinematicHeroProps extends React.HTMLAttributes<HTMLDivElement>
   ctaHeading?: string;
   ctaDescription?: string;
   onCtaClick?: () => void;
+  secondaryCtaLabel?: string;
+  onSecondaryCtaClick?: () => void;
 }
 
 export function CinematicHero({
@@ -178,6 +180,8 @@ export function CinematicHero({
   ctaHeading = "Acessar a Proposta",
   ctaDescription = "Descubra como a Factorial pode transformar a gestão de RH da Dulceria Nacional com automação, IA e integrações.",
   onCtaClick,
+  secondaryCtaLabel,
+  onSecondaryCtaClick,
   className,
   ...props
 }: CinematicHeroProps) {
@@ -192,6 +196,13 @@ export function CinematicHero({
     ctxRef.current?.revert();
     ctxRef.current = null;
     setTimeout(() => onCtaClick?.(), 50);
+  };
+
+  const handleSecondaryCtaClick = () => {
+    ScrollTrigger.getAll().forEach((st) => st.kill());
+    ctxRef.current?.revert();
+    ctxRef.current = null;
+    setTimeout(() => onSecondaryCtaClick?.(), 50);
   };
 
   // Mouse interaction
@@ -456,10 +467,19 @@ export function CinematicHero({
             <p className="text-white/50 text-sm md:text-lg max-w-lg text-center mb-8">
               {ctaDescription}
             </p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-4 justify-center">
               <button onClick={handleCtaClick} className="btn-modern-light rounded-2xl px-8 py-4 text-base font-semibold cursor-pointer">
                 Acessar →
               </button>
+              {secondaryCtaLabel && onSecondaryCtaClick ? (
+                <button
+                  type="button"
+                  onClick={handleSecondaryCtaClick}
+                  className="btn-modern-dark rounded-2xl px-8 py-4 text-base font-semibold cursor-pointer"
+                >
+                  {secondaryCtaLabel}
+                </button>
+              ) : null}
             </div>
           </div>
         </div>
