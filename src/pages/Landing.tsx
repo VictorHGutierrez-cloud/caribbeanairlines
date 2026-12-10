@@ -21,6 +21,8 @@ const Landing = () => {
       ctaHeading="Open the business case"
       ctaDescription="The discovery case for Caribbean Airlines: one workforce layer from the shift to the payroll input, ready for the 10 December session."
       onCtaClick={() => navigate("/proposta")}
+      secondaryCtaLabel="Deck v2 →"
+      onSecondaryCtaClick={() => navigate("/v2")}
     />
   );
 };
