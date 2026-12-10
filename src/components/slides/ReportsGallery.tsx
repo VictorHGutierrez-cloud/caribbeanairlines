@@ -7,11 +7,11 @@ import reportFuncionarios from "@/assets/reports/report-funcionarios.png";
 import reportFolha from "@/assets/reports/report-folha.png";
 
 const REPORTS = [
-  { src: reportRotatividade, title: "Rotatividade e Retenção", category: "People Analytics" },
-  { src: reportDesempenho, title: "Desempenho e Performance", category: "Performance" },
-  { src: reportAusencias, title: "Ausências", category: "Departamento Pessoal" },
-  { src: reportFuncionarios, title: "Funcionários", category: "Departamento Pessoal" },
-  { src: reportFolha, title: "Gestão de Folha de Pagamento", category: "Payroll" },
+  { src: reportRotatividade, title: "Turnover and retention", category: "People analytics" },
+  { src: reportDesempenho, title: "Performance", category: "Performance" },
+  { src: reportAusencias, title: "Absences", category: "Time off" },
+  { src: reportFuncionarios, title: "Headcount", category: "People" },
+  { src: reportFolha, title: "Payroll inputs", category: "Payroll" },
 ];
 
 export function ReportsGallery() {
@@ -29,13 +29,13 @@ export function ReportsGallery() {
   return (
     <>
       {/* Row 1: 3 cards */}
-      <div className="grid grid-cols-3 gap-6 mt-4">
+      <div className="grid grid-cols-3 gap-5 mt-2">
         {REPORTS.slice(0, 3).map((r, i) => (
           <ReportCard key={i} report={r} onClick={() => setOpenIdx(i)} />
         ))}
       </div>
       {/* Row 2: 2 cards centered */}
-      <div className="grid grid-cols-2 gap-6 mt-6 max-w-[1100px] mx-auto w-full">
+      <div className="grid grid-cols-2 gap-5 mt-5 max-w-[1100px] mx-auto w-full">
         {REPORTS.slice(3, 5).map((r, i) => (
           <ReportCard key={i + 3} report={r} onClick={() => setOpenIdx(i + 3)} />
         ))}
@@ -53,7 +53,7 @@ export function ReportsGallery() {
               e.stopPropagation();
               setOpenIdx(null);
             }}
-            aria-label="Fechar"
+            aria-label="Close"
           >
             <X size={32} />
           </button>
@@ -98,8 +98,8 @@ function ReportCard({
           className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
         />
       </div>
-      <div className="p-6">
-        <p className="text-[18px] tracking-[0.2em] uppercase opacity-50 mb-2">{report.category}</p>
+      <div className="px-5 py-4">
+        <p className="text-[14px] tracking-[0.2em] uppercase text-[#FF355E] mb-2">{report.category}</p>
         <p className="text-[26px] font-light leading-tight">{report.title}</p>
       </div>
     </button>

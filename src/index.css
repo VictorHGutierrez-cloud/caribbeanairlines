@@ -79,4 +79,12 @@
   .section-light {
     @apply bg-background text-foreground;
   }
+
+  /* Body copy on the deck was 60–70% opaque and disappeared in a bright room. */
+  .slide-content .opacity-60 {
+    opacity: 0.84;
+  }
+  .slide-content .opacity-65 {
+    opacity: 0.88;
+  }
 }

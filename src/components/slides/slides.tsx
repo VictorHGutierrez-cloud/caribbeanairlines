@@ -24,11 +24,11 @@ export interface SlideData {
 }
 
 const SectionLabel = ({ children }: { children: ReactNode }) => (
-  <p className="text-[32px] tracking-[0.25em] uppercase opacity-80 mb-8 font-bold text-primary-foreground">{children}</p>
+  <p className="text-[18px] tracking-[0.28em] uppercase mb-5 font-semibold text-[#FF355E]">{children}</p>
 );
 
 const SlideTitle = ({ children }: { children: ReactNode }) => (
-  <h2 className="text-[80px] font-light leading-[1.15] mb-10 max-w-[1400px]">{children}</h2>
+  <h2 className="text-[64px] font-light leading-[1.08] mb-8 max-w-[1500px]">{children}</h2>
 );
 
 const SlideSubtitle = ({ children }: { children: ReactNode }) => (
@@ -52,16 +52,34 @@ export const slides: SlideData[] = [
         <p className="opacity-80 font-light mb-6 text-6xl">
           From the shift to the payroll input
         </p>
-        <p className="opacity-60 font-light text-3xl">
+        <p className="opacity-90 font-light text-3xl max-w-[1100px]">
           ADP still pays. SAP still books. NAVBLUE still rosters crew. The manual rebuild in between is the case.
         </p>
-        <div className="mt-16 flex items-center gap-6">
-          <div className="w-12 h-12 border border-white/30 flex items-center justify-center">
-            <span className="text-[24px] font-light">F</span>
+        <div className="mt-14 grid grid-cols-3 gap-6 max-w-[1100px]">
+          {[
+            { k: "ADP", v: "Still pays" },
+            { k: "SAP", v: "Still books" },
+            { k: "NAVBLUE", v: "Still rosters crew" },
+          ].map((item) => (
+            <div key={item.k} className="border border-white/15 px-6 py-5">
+              <p className="text-[14px] tracking-[0.2em] uppercase text-[#FF355E] mb-2">{item.k}</p>
+              <p className="text-[26px] font-light">{item.v}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-14 flex items-end justify-between max-w-[1100px]">
+          <div className="flex items-center gap-6">
+            <div className="w-12 h-12 border border-white/30 flex items-center justify-center">
+              <span className="text-[24px] font-light">F</span>
+            </div>
+            <div>
+              <p className="text-[28px]">{d.vendedor}</p>
+              <p className="text-[16px] opacity-75">{d.cargoVendedor}</p>
+            </div>
           </div>
-          <div>
-            <p className="opacity-70 text-4xl">{d.vendedor}</p>
-            <p className="text-[18px] opacity-75">{d.cargoVendedor}</p>
+          <div className="text-right">
+            <p className="text-[22px]">10 December 2026</p>
+            <p className="text-[16px] opacity-75">12:00 Trinidad</p>
           </div>
         </div>
       </div>
@@ -92,11 +110,11 @@ export const slides: SlideData[] = [
               { year: "2026", label: "Workforce", desc: "One layer for the employee lifecycle", highlight: true },
             ].map((item) => (
               <div key={item.year} className="flex flex-col items-center text-center">
-                <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-4 relative z-10 ${item.highlight ? "bg-white text-primary" : "border-white/40 bg-primary border-2 font-bold text-3xl"}`}>
-                  <span className={`text-[16px] font-bold ${item.highlight ? "" : "opacity-90"}`}>{item.year}</span>
+                <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-5 relative z-10 ${item.highlight ? "bg-[#FF355E] text-white" : "border-2 border-white/30 bg-[hsl(240,24%,13%)] text-white"}`}>
+                  <span className="text-[15px] font-semibold">{item.year}</span>
                 </div>
-                <h4 className={`font-bold mb-2 opacity-90 ${item.highlight ? "text-white text-[18px]" : "text-3xl"}`}>{item.label}</h4>
-                <p className={`leading-snug ${item.highlight ? "text-[14px] opacity-90" : "opacity-80 font-bold text-primary-foreground bg-primary text-xl"}`}>{item.desc}</p>
+                <h4 className={`text-[20px] font-medium mb-2 ${item.highlight ? "text-[#FF355E]" : "text-white"}`}>{item.label}</h4>
+                <p className="text-[15px] leading-snug opacity-80 max-w-[180px]">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -355,15 +373,15 @@ export const slides: SlideData[] = [
       <div className="flex flex-col justify-center h-full px-[120px]">
         <SectionLabel>What we heard</SectionLabel>
         <SlideTitle>Five pains with a number or an owner</SlideTitle>
-        <div className="grid grid-cols-3 gap-6 mt-4">
+        <div className="grid grid-cols-6 gap-6 mt-4">
           {[
             { title: "Every overtime row", impact: "20 admins, 8–12 h each week", desc: "Submitted hours are checked against swipe reports before a manager can approve them." },
             { title: "A second HR check", impact: "Talent Support, ~3 h a week", desc: "Eleven to twelve people verify again before Payroll receives the file." },
             { title: "Hire is a handover", impact: "No link to budget or IT", desc: "Talent Acquisition stops at selection. Onboarding, documents, and provisioning start over." },
             { title: "Salary math off-system", impact: "Ministerial approval", desc: "Performance scores become compensation in spreadsheets, then Payroll is told the result." },
             { title: "Licenses after exit", impact: "Manual owner-by-owner check", desc: "Separated employees can keep software until someone reconciles the lists." },
-          ].map((p) => (
-            <div key={p.title} className="border border-white/20 p-8">
+          ].map((p, i) => (
+            <div key={p.title} className={`border border-white/20 p-8 ${i < 3 ? "col-span-2" : "col-span-3"}`}>
               <div className="flex items-center gap-3 mb-4">
                 <AlertTriangle size={24} className="opacity-65" />
                 <h3 className="text-[26px] font-normal">{p.title}</h3>
@@ -551,12 +569,12 @@ export const slides: SlideData[] = [
     gradient: "from-[hsl(184,40%,95%)] to-[hsl(347,30%,92%)]",
     bg: "light",
     content: (
-      <div className="flex flex-col justify-center h-full px-[120px] py-[60px]">
+      <div className="flex flex-col justify-center h-full px-[120px]">
         <SectionLabel>What finance and operations can open</SectionLabel>
         <SlideTitle>Exception reports, not another spreadsheet</SlideTitle>
-        <SlideSubtitle>
+        <p className="text-[28px] opacity-90 font-light leading-snug max-w-[1200px]">
           Planned versus actual hours, overtime by department, absence, and coverage.
-        </SlideSubtitle>
+        </p>
         <ReportsGallery />
       </div>
     ),

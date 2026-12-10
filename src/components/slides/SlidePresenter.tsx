@@ -6,20 +6,32 @@ import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 const bgClasses = {
-  dark: "bg-primary text-primary-foreground",
-  neutral: "bg-secondary text-secondary-foreground",
-  light: "bg-background text-foreground",
+  dark: "bg-[hsl(240,24%,12%)] text-white",
+  neutral: "bg-[hsl(240,18%,17%)] text-white",
+  light: "bg-[#F6F3EE] text-[hsl(240,24%,14%)]",
 };
 
 const SlidePresenter = () => {
   const isMobile = useIsMobile();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(() => {
+    const id = window.location.hash.replace("#", "");
+    const idx = slides.findIndex((slide) => slide.id === id);
+    return idx >= 0 ? idx : 0;
+  });
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
 
-  // Auto-collapse sidebar on mobile
   useEffect(() => {
-    setSidebarCollapsed(isMobile);
+    const id = slides[activeIndex]?.id;
+    if (!id) return;
+    const next = `#${id}`;
+    if (window.location.hash !== next) {
+      window.history.replaceState(null, "", next);
+    }
+  }, [activeIndex]);
+
+  useEffect(() => {
+    if (isMobile) setSidebarCollapsed(true);
   }, [isMobile]);
 
   const toggleFullscreen = useCallback(() => {
@@ -58,7 +70,7 @@ const SlidePresenter = () => {
   const activeSlide = slides[activeIndex];
 
   return (
-    <div className="h-screen w-screen bg-primary overflow-hidden flex" style={{ "--sidebar-bg": "hsl(347, 80%, 12%)" } as React.CSSProperties}>
+    <div className="h-screen w-screen overflow-hidden flex" style={{ backgroundColor: "hsl(240, 24%, 10%)", "--sidebar-bg": "hsl(240, 24%, 10%)" } as React.CSSProperties}>
       {/* Mobile overlay backdrop */}
       {isMobile && !sidebarCollapsed && (
         <div className="fixed inset-0 z-30 bg-black/50" onClick={() => setSidebarCollapsed(true)} />
@@ -71,16 +83,14 @@ const SlidePresenter = () => {
           isMobile ? "fixed top-0 left-0 h-full" : "shrink-0",
           sidebarCollapsed ? "w-0" : "w-64"
         )}
-        style={{ backgroundColor: "hsl(347, 80%, 12%)" }}
+        style={{ backgroundColor: "hsl(240, 24%, 10%)" }}
       >
         {/* Sidebar header */}
         <div className="shrink-0 px-5 py-4 border-b border-primary-foreground/10">
           <h1 className="text-sm font-bold text-white tracking-wide uppercase">
             FACTORIAL
           </h1>
-          <p className="text-xs text-primary-foreground/40 mt-0.5">
-            {"\n"}
-          </p>
+          <p className="text-xs text-white/50 mt-0.5">Caribbean Airlines</p>
         </div>
 
         {/* Slide list */}
@@ -145,8 +155,8 @@ const SlidePresenter = () => {
         {/* Collapse/expand sidebar toggle */}
         <button
           onClick={() => setSidebarCollapsed((v) => !v)}
-          className="absolute left-2 top-2 z-20 p-1.5 rounded bg-primary-foreground/10 hover:bg-primary-foreground/20 text-primary-foreground/50 hover:text-primary-foreground transition-colors"
-          title={sidebarCollapsed ? "Mostrar menu" : "Esconder menu"}
+          className="absolute left-3 top-3 z-20 p-2 rounded bg-[hsl(240,24%,10%)] text-white/80 hover:text-white border border-white/15 transition-colors"
+          title={sidebarCollapsed ? "Show menu" : "Hide menu"}
         >
           {sidebarCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
         </button>
@@ -172,7 +182,8 @@ const SlidePresenter = () => {
         </div>
 
         {/* Bottom nav bar */}
-        <div className="shrink-0 h-10 bg-primary border-t border-primary-foreground/10 flex items-center justify-center gap-4">
+        <div className="shrink-0 h-10 border-t border-white/10 flex items-center justify-center gap-4 relative" style={{ backgroundColor: "hsl(240, 24%, 10%)" }}>
+          <div className="absolute left-0 top-0 h-[3px] bg-[#FF355E]" style={{ width: `${((activeIndex + 1) / slides.length) * 100}%` }} />
           <button
             onClick={() => setActiveIndex((prev) => Math.max(prev - 1, 0))}
             disabled={activeIndex === 0}
